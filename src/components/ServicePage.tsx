@@ -8,6 +8,7 @@ import { ScrollAnimations } from "@/components/ScrollAnimations";
 import { ServiceGlyph } from "@/components/ServiceGlyph";
 import { QuoteForm, type ServiceSlug } from "@/components/QuoteForm";
 import { CONTACTS } from "@/lib/contacts";
+import { serviceSeo } from "@/lib/service-seo";
 
 // WhatsApp CTA target. NEXT_PUBLIC_WHATSAPP_URL overrides in prod; falls back to
 // the real number in lib/contacts.ts.
@@ -61,13 +62,16 @@ export async function ServicePage({ namespace }: { namespace: string }) {
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dreamchaseprod.com";
   const url = `${site}${localePath(locale, `/services/${slug}`)}`;
   const nav = await getTranslations("Nav");
+  // search layer: H1 around the phrases people search, plus price and FAQ blocks
+  const seo = serviceSeo(slug, locale);
+  const h1 = seo?.h1 ?? t("h1");
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: t("h1"),
+      name: h1,
       serviceType: t("label"),
-      description: t("meta.description"),
+      description: seo?.description ?? t("meta.description"),
       url,
       inLanguage: locale,
       areaServed: ["Israel", "Spain", "United Arab Emirates"],
@@ -82,6 +86,14 @@ export async function ServicePage({ namespace }: { namespace: string }) {
         { "@type": "ListItem", position: 3, name: t("label"), item: url },
       ],
     },
+    ...(seo
+      ? [{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          inLanguage: locale,
+          mainEntity: seo.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        }]
+      : []),
   ];
 
   return (
@@ -112,7 +124,7 @@ export async function ServicePage({ namespace }: { namespace: string }) {
                 <span className="svc-hero-index">{num} <i>/ {total}</i></span>
                 <p className="label">{t("label")}</p>
               </div>
-              <h1 className="page-hero-h">{t("h1")}</h1>
+              <h1 className="page-hero-h">{h1}</h1>
               {body[0] ? <p className="page-hero-sub">{body[0]}</p> : null}
               <div className="hero-actions">
                 <a className="btn-p" href={WHATSAPP_URL} target="_blank" rel="noopener">
@@ -196,6 +208,55 @@ export async function ServicePage({ namespace }: { namespace: string }) {
           </div>
         </section>
       ))}
+
+      {/* ── Price: what it depends on (no invented figures) ── */}
+      {seo ? (
+        <section className={`section svc-block-sec ${blocks.length % 2 === 0 ? "s-dark2" : "s-dark"}`} id="price">
+          <div className={BLOCK_BG[(pos + blocks.length) % BLOCK_BG.length]} aria-hidden="true" />
+          <div className="wrap svc-block2">
+            <div className="svc-block2-head">
+              <span className="svc-block2-num" aria-hidden="true">₪</span>
+              <span className="svc-block2-glyph" aria-hidden="true"><ServiceGlyph slug={slug} /></span>
+              <h2 className="sec-h">{seo.priceH}</h2>
+              <p className="service-block-intro">{seo.priceIntro}</p>
+            </div>
+            <div className="svc-block2-body">
+              <div className="svc-cards">
+                {seo.price.map((li, j) => (
+                  <div className="svc-card" key={j}>
+                    <span className="svc-card-mark" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 6" /></svg>
+                    </span>
+                    <span className="svc-card-txt">{li}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* ── FAQ: the questions people actually search ── */}
+      {seo ? (
+        <section className="section s-plain s-paper" id="faq">
+          <div className="wrap">
+            <p className="label">FAQ</p>
+            <h2 className="sec-h">{seo.faqH}</h2>
+            <div className="faq-wrap">
+              {seo.faq.map((f, i) => (
+                <details className="faq-item" key={i}>
+                  <summary>
+                    <span className="faq-n">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="faq-q-text">{f.q}</span>
+                    <span className="faq-icon">+</span>
+                  </summary>
+                  <div className="faq-ans">{f.a}</div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* ── CTA ── */}
       <section className="section s-ink" id="cta">

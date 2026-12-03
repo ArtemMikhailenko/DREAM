@@ -21,8 +21,8 @@ const PAGES: { path: string; priority: number; freq: "weekly" | "monthly" }[] = 
   { path: "/services/marketing-strategy", priority: 0.8, freq: "weekly" },
   { path: "/services/website-development", priority: 0.8, freq: "weekly" },
   { path: "/services/automation", priority: 0.8, freq: "weekly" },
-  // Ниша только зарождается (140 запросов/мес) — реже обход, ниже приоритет.
-  { path: "/services/geo-ai-seo", priority: 0.7, freq: "monthly" },
+  // GEO уже приносит показы в Search Console (שירותי geo, geo services) — обходить чаще.
+  { path: "/services/geo-ai-seo", priority: 0.9, freq: "weekly" },
   { path: "/portfolio", priority: 0.9, freq: "weekly" },
   ...CASE_SLUGS.map((slug) => ({
     path: `/portfolio/${slug}`,
