@@ -224,11 +224,14 @@ function Reel({ src, poster, tag, play }: { src: string; poster: string; tag: st
   );
 }
 
-function VideoWindow({ tags, play, hint }: { tags: Record<VideoTag, string>; play: string; hint: string }) {
+function VideoWindow({ tags, play, hint, lang }: { tags: Record<VideoTag, string>; play: string; hint: string; lang: string }) {
+  // reels in the page's own language first, then the rest in their order
+  const rank = (l?: string) => (l === lang ? 0 : l ? 2 : 1);
+  const reels = VIDEO_SLIDES.map((r, i) => ({ r, i })).sort((a, b) => rank(a.r.lang) - rank(b.r.lang) || a.i - b.i).map((x) => x.r);
   return (
     <div className="sc-demo">
       <Glow className="sc-vid">
-        <Swiper className="sc-vid-sw" hint={hint} slides={VIDEO_SLIDES.map((r) => <Reel key={r.src} src={r.src} poster={r.poster} tag={tags[r.tag]} play={play} />)} />
+        <Swiper className="sc-vid-sw" hint={hint} slides={reels.map((r) => <Reel key={r.src} src={r.src} poster={r.poster} tag={tags[r.tag]} play={play} />)} />
       </Glow>
     </div>
   );
@@ -525,7 +528,7 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
             <Head id="video" title={t.tabs.video} quiet />
             <div className="sc-svc">
               <SvcText title={t.video.title} text={t.video.text} cta={t.video.more} href={waTo(waMain, t.video.wa)} />
-              <VideoWindow tags={t.video.tags} play={t.video.play} hint={t.posts.swipe} />
+              <VideoWindow tags={t.video.tags} play={t.video.play} hint={t.posts.swipe} lang={locale} />
             </div>
           {pageNav("video")}</div></section>
 

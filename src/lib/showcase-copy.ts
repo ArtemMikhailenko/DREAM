@@ -229,11 +229,32 @@ export const SHOWCASE_LANGS: { id: string; label: string; href: string }[] = [
  * for the web: 720px wide, posters load first, a video loads only when played).
  */
 export type VideoTag = "premium" | "product" | "3d" | "basic";
-export const VIDEO_SLIDES: { src: string; poster: string; tag: VideoTag }[] = [
+/** lang: the language spoken in the reel; each page version shows its own language first */
+export const VIDEO_SLIDES: { src: string; poster: string; tag: VideoTag; lang?: "he" | "ru" }[] = [
   { src: "/showcase/media/video-1.mp4", poster: "/showcase/media/video-1.webp", tag: "premium" },
   { src: "/showcase/media/video-3.mp4", poster: "/showcase/media/video-3.webp", tag: "premium" },
   { src: "/showcase/media/video-5.mp4", poster: "/showcase/media/video-5.webp", tag: "product" },
   { src: "/showcase/media/video-6.mp4", poster: "/showcase/media/video-6.webp", tag: "3d" },
+  { src: "/showcase/media/video-8.mp4", poster: "/showcase/media/video-8.webp", tag: "premium", lang: "ru" },
+  { src: "/showcase/media/video-9.mp4", poster: "/showcase/media/video-9.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-10.mp4", poster: "/showcase/media/video-10.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-11.mp4", poster: "/showcase/media/video-11.webp", tag: "premium", lang: "ru" },
+  { src: "/showcase/media/video-12.mp4", poster: "/showcase/media/video-12.webp", tag: "premium", lang: "ru" },
+  { src: "/showcase/media/video-13.mp4", poster: "/showcase/media/video-13.webp", tag: "premium" },
+  { src: "/showcase/media/video-14.mp4", poster: "/showcase/media/video-14.webp", tag: "premium", lang: "ru" },
+  { src: "/showcase/media/video-15.mp4", poster: "/showcase/media/video-15.webp", tag: "premium", lang: "ru" },
+  { src: "/showcase/media/video-16.mp4", poster: "/showcase/media/video-16.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-17.mp4", poster: "/showcase/media/video-17.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-18.mp4", poster: "/showcase/media/video-18.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-19.mp4", poster: "/showcase/media/video-19.webp", tag: "premium", lang: "ru" },
+  { src: "/showcase/media/video-20.mp4", poster: "/showcase/media/video-20.webp", tag: "premium", lang: "ru" },
+  { src: "/showcase/media/video-21.mp4", poster: "/showcase/media/video-21.webp", tag: "premium", lang: "ru" },
+  { src: "/showcase/media/video-22.mp4", poster: "/showcase/media/video-22.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-23.mp4", poster: "/showcase/media/video-23.webp", tag: "premium", lang: "ru" },
 ];
 /** posts: animated stories (short muted loops) and still banners */
-export const POST_SLIDES: { src: string; poster?: string; video?: boolean }[] = []; // new banners go here; the window stays empty until then
+export const POST_SLIDES: { src: string; poster?: string; video?: boolean }[] = [
+  { src: "/showcase/media/banner-1.webp" },
+  { src: "/showcase/media/banner-2.webp" },
+  { src: "/showcase/media/banner-3.webp" },
+];
