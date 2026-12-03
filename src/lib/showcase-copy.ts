@@ -246,11 +246,9 @@ export const VIDEO_SLIDES: { src: string; poster: string; tag: VideoTag; lang?: 
   { src: "/showcase/media/video-16.mp4", poster: "/showcase/media/video-16.webp", tag: "premium", lang: "he" },
   { src: "/showcase/media/video-17.mp4", poster: "/showcase/media/video-17.webp", tag: "premium", lang: "he" },
   { src: "/showcase/media/video-18.mp4", poster: "/showcase/media/video-18.webp", tag: "premium", lang: "he" },
-  { src: "/showcase/media/video-19.mp4", poster: "/showcase/media/video-19.webp", tag: "premium", lang: "ru" },
   { src: "/showcase/media/video-20.mp4", poster: "/showcase/media/video-20.webp", tag: "premium", lang: "ru" },
   { src: "/showcase/media/video-21.mp4", poster: "/showcase/media/video-21.webp", tag: "premium", lang: "ru" },
   { src: "/showcase/media/video-22.mp4", poster: "/showcase/media/video-22.webp", tag: "premium", lang: "he" },
-  { src: "/showcase/media/video-23.mp4", poster: "/showcase/media/video-23.webp", tag: "premium", lang: "ru" },
 ];
 /** posts: animated stories (short muted loops) and still banners */
 export const POST_SLIDES: { src: string; poster?: string; video?: boolean }[] = [
