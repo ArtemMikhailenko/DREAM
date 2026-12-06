@@ -40,7 +40,7 @@
 }
 
 /* ── header ── */
-.sc-head{position:sticky;top:0;z-index:40;background:var(--sc-head);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid var(--sc-line);padding-top:env(safe-area-inset-top,0px)}
+.sc-head{position:sticky;top:0;z-index:40;background:transparent;padding-top:env(safe-area-inset-top,0px)}
 .sc-head-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
 .sc-logo{font-family:var(--font-display),sans-serif;font-size:1.15rem;letter-spacing:.02em;color:var(--sc-ink);white-space:nowrap;direction:ltr}
 .sc-head-r{display:flex;align-items:center;gap:8px}
@@ -61,11 +61,11 @@
 .sc-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 .sc-bg::before{content:"";position:absolute;inset:0;background:url("/showcase/paper-dark.webp") center / cover no-repeat}
 .sc-bg::after{content:"";position:absolute;inset:0;background:
-  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0L100 100M100 0L0 100M50 0V100M0 50H100M0 33.33H100M0 66.66H100M33.33 0V100M66.66 0V100' fill='none' stroke='rgba%28255%2C255%2C255%2C.09%29' stroke-width='1' stroke-dasharray='3 7' vector-effect='non-scaling-stroke'/></svg>") center / 100% 100% no-repeat,
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0L100 100M100 0L0 100M50 0V100M33.33 0V100M66.66 0V100' fill='none' stroke='rgba%28255%2C255%2C255%2C.09%29' stroke-width='1' stroke-dasharray='3 7' vector-effect='non-scaling-stroke'/></svg>") center / 100% 100% no-repeat,
   radial-gradient(60% 50% at 50% 50%,transparent 40%,rgba(0,0,0,.45) 100%)}
 .scx[data-theme="light"] .sc-bg::before{background:url("/showcase/paper-light.webp") center / cover no-repeat}
 .scx[data-theme="light"] .sc-bg::after{background:
-  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0L100 100M100 0L0 100M50 0V100M0 50H100M0 33.33H100M0 66.66H100M33.33 0V100M66.66 0V100' fill='none' stroke='rgba%2840%2C30%2C15%2C.12%29' stroke-width='1' stroke-dasharray='3 7' vector-effect='non-scaling-stroke'/></svg>") center / 100% 100% no-repeat,
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0L100 100M100 0L0 100M50 0V100M33.33 0V100M66.66 0V100' fill='none' stroke='rgba%2840%2C30%2C15%2C.12%29' stroke-width='1' stroke-dasharray='3 7' vector-effect='non-scaling-stroke'/></svg>") center / 100% 100% no-repeat,
   radial-gradient(60% 50% at 50% 50%,transparent 40%,rgba(120,100,70,.14) 100%)}
 .sc-pager{position:relative;z-index:2}
 .sc-page>.sc-hero{position:relative;z-index:3}
@@ -103,10 +103,6 @@
 /* ── tabs: glass pills, no band behind ── */
 .sc-tabs-wrap{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:30;margin:0 0 clamp(6px,1.5vw,16px);padding:8px 0;pointer-events:none}
 .sc-sec{scroll-margin-top:calc(140px + env(safe-area-inset-top,0px))}
-/* a soft fade under the pinned pills — content dissolves behind them, no hard band */
-.sc-tabs-wrap::before{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-26px;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--sc-bg) 88%,transparent) 0%,color-mix(in srgb,var(--sc-bg) 70%,transparent) 55%,transparent 100%);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
 .sc-tabs{display:flex;justify-content:safe center;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 4px 12px;pointer-events:auto;scroll-padding-inline:24px;
   -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 [dir="rtl"] .sc-tabs{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent)}
@@ -486,3 +482,40 @@ button.sc-wa{border:1px solid transparent;cursor:pointer;font-family:inherit}
 @media (prefers-reduced-motion:reduce){.sc-pager{transition:none}}
 .sc-post-empty{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border-block:1px solid var(--sc-line)}
 .scx[data-theme="light"] .sc-post-empty{background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(240,232,220,.5))}
+
+
+/* ── one ground, no bands: a single veil behind header + tabs that only appears once you scroll,
+   fades out downward with no edge, so the page reads as one surface ── */
+.sc-veil{position:fixed;left:0;right:0;top:0;height:calc(150px + env(safe-area-inset-top,0px));z-index:29;pointer-events:none;opacity:0;transition:opacity .45s var(--ease-out);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--sc-bg) 78%,transparent) 0%,color-mix(in srgb,var(--sc-bg) 45%,transparent) 60%,transparent 100%);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent);mask-image:linear-gradient(180deg,#000 50%,transparent)}
+.sc-veil.on{opacity:1}
+@media (max-width:600px){.sc-veil{height:calc(136px + env(safe-area-inset-top,0px))}}
+
+/* ── live light: slow warm glows drifting over the paper, under the construction lines ── */
+.sc-bg>i{position:absolute;border-radius:50%;pointer-events:none;will-change:transform;mix-blend-mode:screen}
+.sc-bg>.g1{width:70vmax;height:70vmax;left:-18vmax;top:-22vmax;background:radial-gradient(closest-side,rgba(232,168,104,.36),rgba(232,168,104,.12) 45%,transparent 72%);animation:scG1 26s ease-in-out infinite alternate}
+.sc-bg>.g2{width:60vmax;height:60vmax;right:-20vmax;bottom:-24vmax;background:radial-gradient(closest-side,rgba(214,120,72,.3),rgba(214,120,72,.09) 50%,transparent 74%);animation:scG2 32s ease-in-out infinite alternate}
+.sc-bg>.g3{width:46vmax;height:46vmax;left:30vw;top:24vh;background:radial-gradient(closest-side,rgba(255,214,170,.14),transparent 70%);animation:scG3 22s ease-in-out infinite alternate}
+.sc-bg>.beam{width:140vmax;height:22vmax;left:-20vmax;top:6vh;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,190,.07),transparent 75%);transform:rotate(-14deg);animation:scBeam 18s ease-in-out infinite alternate}
+@keyframes scG1{to{transform:translate(22vw,18vh) scale(1.12)}}
+@keyframes scG2{to{transform:translate(-26vw,-20vh) scale(.92)}}
+@keyframes scG3{0%{transform:translate(-12vw,6vh);opacity:.6}100%{transform:translate(14vw,-10vh);opacity:1}}
+@keyframes scBeam{0%{transform:rotate(-14deg) translateY(0);opacity:.5}100%{transform:rotate(-9deg) translateY(28vh);opacity:1}}
+.scx[data-theme="light"] .sc-bg>i{mix-blend-mode:multiply}
+.scx[data-theme="light"] .sc-bg>.g1{background:radial-gradient(closest-side,rgba(232,168,104,.2),rgba(232,168,104,.06) 45%,transparent 72%)}
+.scx[data-theme="light"] .sc-bg>.g2{background:radial-gradient(closest-side,rgba(205,140,95,.16),transparent 72%)}
+.scx[data-theme="light"] .sc-bg>.g3,.scx[data-theme="light"] .sc-bg>.beam{display:none}
+@media (prefers-reduced-motion:reduce){.sc-bg>i{animation:none}}
+
+/* ── «Все»: sections stacked one under another, each with its own title ── */
+.sc-pager.is-all{display:block;overflow:visible;height:auto!important;scroll-snap-type:none}
+.sc-pager.is-all>.sc-sec{padding-bottom:clamp(28px,4vw,56px)}
+.sc-pager.is-all .sc-pnav{display:none}
+.sc-allh{display:none}
+.sc-pager.is-all .sc-allh{display:flex;align-items:baseline;gap:12px;margin:0 0 clamp(18px,2.5vw,28px);font-family:var(--font-display),sans-serif;font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1;text-transform:uppercase;letter-spacing:.01em;color:var(--sc-ink)}
+.sc-allh i{font-style:normal;font-family:var(--font-geist-mono,monospace);font-size:.38em;color:var(--sc-acc);letter-spacing:.06em}
+[dir="rtl"] .sc-pager.is-all .sc-allh{font-family:var(--font-hebrew),sans-serif;font-weight:700;text-transform:none}
+
+/* in «Все», once you scroll into the sections the big word steps back so the titles lead */
+.sc-word-fixed.dim>span{opacity:.45}

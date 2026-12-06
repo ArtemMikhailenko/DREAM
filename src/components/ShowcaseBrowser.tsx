@@ -368,6 +368,10 @@ const ORDER: SecId[] = ["video", "posts", "results", "sites", "bot", "voice"];
 export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: string; sites: Site[]; results: AdCampaign[]; waMain: string }) {
   const t = showcaseCopy(locale);
   const [active, setActive] = useState<SecId>("video");
+  // «Все»: every section one under another, the word says «Портфолио»; a tab shows that one section, sideways
+  const [all, setAll] = useState(true);
+  const allRef = useRef(true);
+  const pending = useRef<SecId | null>(null);
   const [atTop, setAtTop] = useState(true);
   useEffect(() => {
     const on = () => setAtTop(window.scrollY < window.innerHeight * 0.18);
@@ -406,6 +410,7 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
   // the pager is as tall as the page on screen, so a short page never leaves an empty tail
   const fit = useCallback(() => {
     const box = pager.current; if (!box) return;
+    if (allRef.current) { box.style.height = ""; return; }
     const page = box.children[ORDER.indexOf(activeRef.current)] as HTMLElement | undefined;
     if (page) box.style.height = `${page.offsetHeight}px`;
   }, []);
@@ -422,6 +427,7 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
     const on = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        if (allRef.current) return;
         const i = Math.round(Math.abs(box.scrollLeft) / Math.max(1, box.clientWidth));
         const id = ORDER[Math.min(ORDER.length - 1, Math.max(0, i))];
         if (id !== activeRef.current) { activeRef.current = id; setActive(id); fit(); lift(); }
@@ -442,12 +448,37 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
   }, [active]);
   // pictures on side pages are never "near the screen" for the browser's lazy loading: load the page on screen and its neighbours now
   useEffect(() => {
-    const box = pager.current; if (!box) return;
+    const box = pager.current; if (!box || all) return;
     const i = ORDER.indexOf(active);
     [i - 1, i, i + 1].forEach((k) => box.children[k]?.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((im) => { im.loading = "eager"; }));
-  }, [active]);
+  }, [active, all]);
+  const toTop = (smooth = true) => {
+    const box = pager.current; if (!box) return;
+    const head = window.innerWidth < 600 ? 118 : 146;
+    const y = box.getBoundingClientRect().top + window.scrollY - head;
+    if (atTopRef.current || Math.abs(window.scrollY - y) > 4) window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+  };
+  // leaving «Все»: once the pages stand side by side again, jump straight to the chosen one
+  useLayoutEffect(() => {
+    allRef.current = all;
+    const box = pager.current; if (!box) return;
+    if (all) { box.style.height = ""; return; }
+    const id = pending.current; if (!id) return;
+    pending.current = null;
+    const rtl = getComputedStyle(box).direction === "rtl";
+    activeRef.current = id; setActive(id);
+    box.scrollLeft = (rtl ? -1 : 1) * idxOf(id) * box.clientWidth;
+    fit(); toTop();
+  }, [all]); // eslint-disable-line react-hooks/exhaustive-deps
+  const goAll = () => {
+    if (all) { toTop(); return; }
+    setAll(true);
+    requestAnimationFrame(() => toTop());
+    const box = strip.current; box?.scrollTo({ left: 0, behavior: "smooth" });
+  };
   const go = (id: SecId) => {
     const box = pager.current; if (!box) return;
+    if (all) { pending.current = id; setAll(false); return; }
     const rtl = getComputedStyle(box).direction === "rtl";
     activeRef.current = id; setActive(id); fit();
     box.scrollTo({ left: (rtl ? -1 : 1) * idxOf(id) * box.clientWidth, behavior: "smooth" });
@@ -501,10 +532,11 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
       </header>
 
       <main className="sc-page">
-        <div className="sc-bg" aria-hidden="true" />
+        <div className="sc-bg" aria-hidden="true"><i className="g1" /><i className="g2" /><i className="g3" /><i className="beam" /></div>
+        <div className={`sc-veil${atTop ? "" : " on"}`} aria-hidden="true" />
 
         {/* one big word behind the whole page: «Портфолио» at the top, then the section you are in */}
-        <BigWord text={atTop ? t.words.all : t.words[active]} cap={320} className="sc-word-fixed" />
+        <BigWord text={all ? t.words.all : t.words[active]} cap={320} className={`sc-word-fixed${all && !atTop ? " dim" : ""}`} />
         <section className="sc-hero">
           <h1 className="sr-only">{t.meta}</h1>
           <span className="sc-hero-brand"><Logo size={30} />DC Production</span>
@@ -513,8 +545,11 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
         <div className="sc-tabs-wrap">
           <div className="wrap">
             <nav className="sc-tabs" ref={strip} aria-label={t.words.all}>
+              <button data-id="all" type="button" aria-current={all ? "true" : undefined} className={`sc-tab${all ? " on" : ""}`} onClick={goAll}>
+                <span>{t.tabs.all}</span>
+              </button>
               {ORDER.map((id) => (
-                <button key={id} data-id={id} type="button" aria-current={active === id ? "true" : undefined} className={`sc-tab${!atTop && active === id ? " on" : ""}`} onClick={() => go(id)}>
+                <button key={id} data-id={id} type="button" aria-current={!all && active === id ? "true" : undefined} className={`sc-tab${!all && active === id ? " on" : ""}`} onClick={() => go(id)}>
                   <span>{t.tabs[id]}</span>
                   {counts[id] != null && <span className="sc-n">{counts[id]}</span>}
                 </button>
@@ -523,9 +558,10 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
           </div>
         </div>
 
-        <div className="sc-pager" ref={pager}>
+        <div className={`sc-pager${all ? " is-all" : ""}`} ref={pager}>
           <section className="sc-sec" id="sc-video"><div className="wrap">
             <Head id="video" title={t.tabs.video} quiet />
+            <p className="sc-allh" aria-hidden="true">{t.tabs.video}{counts.video != null && <i>{counts.video}</i>}</p>
             <div className="sc-svc">
               <SvcText title={t.video.title} text={t.video.text} cta={t.video.more} href={waTo(waMain, t.video.wa)} />
               <VideoWindow tags={t.video.tags} play={t.video.play} hint={t.posts.swipe} lang={locale} />
@@ -534,6 +570,7 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
 
           <section className="sc-sec" id="sc-posts"><div className="wrap">
             <Head id="posts" title={t.tabs.posts} quiet />
+            <p className="sc-allh" aria-hidden="true">{t.tabs.posts}{counts.posts != null && <i>{counts.posts}</i>}</p>
             <div className="sc-svc">
               <SvcText {...t.posts} href={waTo(waMain, t.posts.wa)} />
               <PostsWindow hint={t.posts.swipe} />
@@ -577,6 +614,7 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
 
           <section className="sc-sec" id="sc-bot"><div className="wrap">
             <Head id="bot" title={t.tabs.bot} quiet />
+            <p className="sc-allh" aria-hidden="true">{t.tabs.bot}{counts.bot != null && <i>{counts.bot}</i>}</p>
             <div className="sc-svc sc-df">
               <ChatDemo lines={t.bot.chat} typing={t.bot.typing} />
               <div className="sc-svc-txt">
@@ -591,6 +629,7 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
 
           <section className="sc-sec" id="sc-voice"><div className="wrap">
             <Head id="voice" title={t.tabs.voice} quiet />
+            <p className="sc-allh" aria-hidden="true">{t.tabs.voice}{counts.voice != null && <i>{counts.voice}</i>}</p>
             <div className="sc-svc sc-df">
               <VoiceDemo lines={t.voice.script} calling={t.voice.calling} />
               <div className="sc-svc-txt">
