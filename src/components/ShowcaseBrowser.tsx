@@ -205,6 +205,44 @@ function PostsWindow({ hint }: { hint: string }) {
   );
 }
 
+/** fine gold dust drifting in the spotlight: a few dozen soft points on one canvas, paused when the tab is hidden or motion is reduced */
+function Dust() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = ref.current; if (!c) return;
+    const ctx = c.getContext("2d"); if (!ctx) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let w = 0, h = 0, raf = 0, last = 0;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const N = window.innerWidth < 600 ? 26 : 48;
+    const P = Array.from({ length: N }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.6, vx: (Math.random() - 0.5) * 0.006, vy: -0.004 - Math.random() * 0.01, a: Math.random() * Math.PI * 2, s: 0.4 + Math.random() * 0.8 }));
+    const size = () => { w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); window.addEventListener("resize", size);
+    const light = () => document.getElementById("sc-root")?.dataset.theme === "light";
+    const tick = (t: number) => {
+      raf = requestAnimationFrame(tick);
+      if (document.hidden) return;
+      const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+      ctx.clearRect(0, 0, w, h);
+      const col = light() ? "176,118,62" : "255,214,160";
+      for (const p of P) {
+        p.x += p.vx * dt * 6; p.y += p.vy * dt * 6; p.a += dt * p.s;
+        if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+        if (p.x < -0.02) p.x = 1.02; else if (p.x > 1.02) p.x = -0.02;
+        // brighter near the spotlight at the top centre
+        const near = Math.max(0, 1 - Math.hypot(p.x - 0.5, (p.y - 0.12) * 1.3) * 1.6);
+        const o = (0.08 + near * 0.45) * (0.55 + 0.45 * Math.sin(p.a));
+        const g = ctx.createRadialGradient(p.x * w, p.y * h, 0, p.x * w, p.y * h, p.r * 3);
+        g.addColorStop(0, `rgba(${col},${o})`); g.addColorStop(1, `rgba(${col},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r * 3, 0, Math.PI * 2); ctx.fill();
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", size); };
+  }, []);
+  return <canvas ref={ref} className="sc-dust" />;
+}
+
 /** one reel: poster + play button first, the file loads only when tapped */
 function Reel({ src, poster, tag, play }: { src: string; poster: string; tag: string; play: string }) {
   const v = useRef<HTMLVideoElement>(null);
@@ -415,11 +453,9 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
     if (page) box.style.height = `${page.offsetHeight}px`;
   }, []);
   // a new page starts at its top: if the visitor is deep inside the previous one, lift the window back up
+  // every section opens from the very top: the big word, the tabs and the start of the section in one view
   const lift = useCallback(() => {
-    const box = pager.current; if (!box) return;
-    const head = window.innerWidth < 600 ? 118 : 146;
-    const y = box.getBoundingClientRect().top + window.scrollY - head;
-    if (window.scrollY > y + 4) window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    if (window.scrollY > 2) window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
   useEffect(() => {
     const box = pager.current; if (!box) return;
@@ -453,10 +489,7 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
     [i - 1, i, i + 1].forEach((k) => box.children[k]?.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((im) => { im.loading = "eager"; }));
   }, [active, all]);
   const toTop = (smooth = true) => {
-    const box = pager.current; if (!box) return;
-    const head = window.innerWidth < 600 ? 118 : 146;
-    const y = box.getBoundingClientRect().top + window.scrollY - head;
-    if (atTopRef.current || Math.abs(window.scrollY - y) > 4) window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+    if (window.scrollY > 2) window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
   };
   // leaving «Все»: once the pages stand side by side again, jump straight to the chosen one
   useLayoutEffect(() => {
@@ -482,10 +515,7 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
     const rtl = getComputedStyle(box).direction === "rtl";
     activeRef.current = id; setActive(id); fit();
     box.scrollTo({ left: (rtl ? -1 : 1) * idxOf(id) * box.clientWidth, behavior: "smooth" });
-    const head = window.innerWidth < 600 ? 118 : 146;
-    const y = box.getBoundingClientRect().top + window.scrollY - head;
-    // from the welcome screen a tab brings the pages up; inside a page it returns to its top
-    if (atTopRef.current || window.scrollY > y + 4) window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    toTop();
   };
 
   const waTo = (base: string, text: string) => `${base}${base.includes("?") ? "&" : "?"}text=${encodeURIComponent(text)}`;
@@ -532,7 +562,7 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
       </header>
 
       <main className="sc-page">
-        <div className="sc-bg" aria-hidden="true"><i className="g1" /><i className="g2" /><i className="g3" /><i className="beam" /></div>
+        <div className="sc-bg" aria-hidden="true"><i className="spot" /><i className="blinds" /><i className="g1" /><i className="g2" /><i className="g3" /><i className="beam" /><Dust /></div>
         <div className={`sc-veil${atTop ? "" : " on"}`} aria-hidden="true" />
 
         {/* one big word behind the whole page: «Портфолио» at the top, then the section you are in */}

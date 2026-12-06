@@ -61,11 +61,11 @@
 .sc-bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 .sc-bg::before{content:"";position:absolute;inset:0;background:url("/showcase/paper-dark.webp") center / cover no-repeat}
 .sc-bg::after{content:"";position:absolute;inset:0;background:
-  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0L100 100M100 0L0 100M50 0V100M33.33 0V100M66.66 0V100' fill='none' stroke='rgba%28255%2C255%2C255%2C.09%29' stroke-width='1' stroke-dasharray='3 7' vector-effect='non-scaling-stroke'/></svg>") center / 100% 100% no-repeat,
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0L100 100M100 0L0 100M50 0V100M33.33 0V100M66.66 0V100' fill='none' stroke='rgba%28255%2C255%2C255%2C.045%29' stroke-width='1' stroke-dasharray='3 7' vector-effect='non-scaling-stroke'/></svg>") center / 100% 100% no-repeat,
   radial-gradient(60% 50% at 50% 50%,transparent 40%,rgba(0,0,0,.45) 100%)}
 .scx[data-theme="light"] .sc-bg::before{background:url("/showcase/paper-light.webp") center / cover no-repeat}
 .scx[data-theme="light"] .sc-bg::after{background:
-  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0L100 100M100 0L0 100M50 0V100M33.33 0V100M66.66 0V100' fill='none' stroke='rgba%2840%2C30%2C15%2C.12%29' stroke-width='1' stroke-dasharray='3 7' vector-effect='non-scaling-stroke'/></svg>") center / 100% 100% no-repeat,
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0L100 100M100 0L0 100M50 0V100M33.33 0V100M66.66 0V100' fill='none' stroke='rgba%2840%2C30%2C15%2C.07%29' stroke-width='1' stroke-dasharray='3 7' vector-effect='non-scaling-stroke'/></svg>") center / 100% 100% no-repeat,
   radial-gradient(60% 50% at 50% 50%,transparent 40%,rgba(120,100,70,.14) 100%)}
 .sc-pager{position:relative;z-index:2}
 .sc-page>.sc-hero{position:relative;z-index:3}
@@ -519,3 +519,18 @@ button.sc-wa{border:1px solid transparent;cursor:pointer;font-family:inherit}
 
 /* in «Все», once you scroll into the sections the big word steps back so the titles lead */
 .sc-word-fixed.dim>span{opacity:.45}
+
+/* ── studio light: a spotlight from above, window-blind light falling across, gold dust in the beam ── */
+.sc-bg>.spot{inset:auto;left:50%;top:-30vh;width:110vw;height:120vh;border-radius:0;transform:translateX(-50%);mix-blend-mode:screen;
+  background:radial-gradient(ellipse 42% 48% at 50% 22%,rgba(255,222,180,.26),rgba(232,168,104,.09) 45%,transparent 72%);animation:scSpot 9s ease-in-out infinite alternate}
+@keyframes scSpot{from{opacity:.75}to{opacity:1}}
+.sc-bg>.blinds{inset:-20vh -20vw;border-radius:0;mix-blend-mode:screen;opacity:.5;
+  background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,226,186,.12) 46px 92px,transparent 92px 140px);
+  -webkit-mask-image:radial-gradient(ellipse 40% 48% at 84% 34%,#000 0%,rgba(0,0,0,.4) 45%,transparent 75%);mask-image:radial-gradient(ellipse 40% 48% at 84% 34%,#000 0%,rgba(0,0,0,.4) 45%,transparent 75%);
+  filter:blur(6px);animation:scBlinds 40s ease-in-out infinite alternate}
+@keyframes scBlinds{to{transform:translate(-4vw,3vh)}}
+.sc-dust{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen}
+.scx[data-theme="light"] .sc-bg>.spot{mix-blend-mode:normal;background:radial-gradient(ellipse 42% 48% at 50% 22%,rgba(255,250,240,.55),rgba(255,236,210,.18) 45%,transparent 72%)}
+.scx[data-theme="light"] .sc-bg>.blinds{mix-blend-mode:multiply;opacity:.5;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(150,110,70,.16) 46px 92px,transparent 92px 140px)}
+.scx[data-theme="light"] .sc-dust{mix-blend-mode:multiply}
+@media (prefers-reduced-motion:reduce){.sc-bg>.spot,.sc-bg>.blinds{animation:none}}
