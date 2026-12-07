@@ -259,6 +259,8 @@ export const VIDEO_SLIDES: { src: string; poster: string; tag: VideoTag; lang?: 
   { src: "/showcase/media/video-32.mp4", poster: "/showcase/media/video-32.webp", tag: "premium" },
   { src: "/showcase/media/video-33.mp4", poster: "/showcase/media/video-33.webp", tag: "premium" },
   { src: "/showcase/media/video-34.mp4", poster: "/showcase/media/video-34.webp", tag: "premium" },
+  { src: "/showcase/media/video-24.mp4", poster: "/showcase/media/video-24.webp", tag: "premium" },
+  { src: "/showcase/media/video-35.mp4", poster: "/showcase/media/video-35.webp", tag: "premium", lang: "he" },
 ];
 /** posts: animated stories (short muted loops) and still banners */
 export const POST_SLIDES: { src: string; poster?: string; video?: boolean; lang?: "he" | "ru" }[] = [
