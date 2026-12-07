@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { AdCard } from "@/components/home/AdCard";
 import { currencyFor } from "@/lib/ad-results";
 import type { AdCampaign } from "@/lib/ad-results";
-import { POST_SLIDES, SHOWCASE_LANGS, VIDEO_SLIDES, VOICE_BOT, WA_BOT, showcaseCopy, type Line, type TabId, type VideoTag } from "@/lib/showcase-copy";
+import { SHOWCASE_LANGS, postsFor, videosFor, VOICE_BOT, WA_BOT, showcaseCopy, type Line, type TabId, type VideoTag } from "@/lib/showcase-copy";
 
 type Site = { name: string; domain: string; url: string; desc: string; img: string; phone: string };
 
@@ -184,8 +184,8 @@ function VoiceDemo({ lines, calling }: { lines: Line[]; calling: string }) {
   );
 }
 
-function PostsWindow({ hint }: { hint: string }) {
-  const items: ReactNode[] = POST_SLIDES.map((p) =>
+function PostsWindow({ hint, lang }: { hint: string; lang: string }) {
+  const items: ReactNode[] = postsFor(lang).map((p) =>
     p.video ? (
       <video key={p.src} data-loop="1" muted loop playsInline preload="none" poster={p.poster}><source src={p.src} type="video/mp4" /></video>
     ) : (
@@ -265,7 +265,7 @@ function Reel({ src, poster, tag, play }: { src: string; poster: string; tag: st
 function VideoWindow({ tags, play, hint, lang }: { tags: Record<VideoTag, string>; play: string; hint: string; lang: string }) {
   // reels in the page's own language first, then the rest in their order
   const rank = (l?: string) => (l === lang ? 0 : l ? 2 : 1);
-  const reels = VIDEO_SLIDES.map((r, i) => ({ r, i })).sort((a, b) => rank(a.r.lang) - rank(b.r.lang) || a.i - b.i).map((x) => x.r);
+  const reels = videosFor(lang).map((r, i) => ({ r, i })).sort((a, b) => rank(a.r.lang) - rank(b.r.lang) || a.i - b.i).map((x) => x.r);
   return (
     <div className="sc-demo">
       <Glow className="sc-vid">
@@ -401,10 +401,13 @@ function usePressPulse() {
 
 /* ───────── page body ───────── */
 type SecId = Exclude<TabId, "all">;
-const ORDER: SecId[] = ["video", "posts", "results", "sites", "bot", "voice"];
+const ALL_ORDER: SecId[] = ["video", "posts", "results", "sites", "bot", "voice"];
 
 export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: string; sites: Site[]; results: AdCampaign[]; waMain: string }) {
   const t = showcaseCopy(locale);
+  // the banners tab exists only where there are banners in this page's language
+  const hasPosts = postsFor(locale).length > 0;
+  const ORDER = hasPosts ? ALL_ORDER : ALL_ORDER.filter((x) => x !== "posts");
   const [active, setActive] = useState<SecId>("video");
   // «Все»: every section one under another, the word says «Портфолио»; a tab shows that one section, sideways
   const [all, setAll] = useState(true);
@@ -519,8 +522,8 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
   };
 
   const waTo = (base: string, text: string) => `${base}${base.includes("?") ? "&" : "?"}text=${encodeURIComponent(text)}`;
-  const nVid = VIDEO_SLIDES.length;
-  const counts: Partial<Record<SecId, number>> = { video: nVid, posts: POST_SLIDES.length || undefined, results: results.length, sites: sites.length };
+  const nVid = videosFor(locale).length;
+  const counts: Partial<Record<SecId, number>> = { video: nVid, posts: postsFor(locale).length || undefined, results: results.length, sites: sites.length };
   // Russian and Hebrew pages: everything in shekels (the campaigns run in Israel)
   const cur = locale === "ru" || locale === "he" ? currencyFor("he") : undefined;
   const openChat = () => window.dispatchEvent(new Event("sc:open-chat"));
@@ -598,14 +601,14 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
             </div>
           {pageNav("video")}</div></section>
 
-          <section className="sc-sec" id="sc-posts"><div className="wrap">
+          {hasPosts && <section className="sc-sec" id="sc-posts"><div className="wrap">
             <Head id="posts" title={t.tabs.posts} quiet />
             <p className="sc-allh" aria-hidden="true">{t.tabs.posts}{counts.posts != null && <i>{counts.posts}</i>}</p>
             <div className="sc-svc">
               <SvcText {...t.posts} href={waTo(waMain, t.posts.wa)} />
-              <PostsWindow hint={t.posts.swipe} />
+              <PostsWindow hint={t.posts.swipe} lang={locale} />
             </div>
-          {pageNav("posts")}</div></section>
+          {pageNav("posts")}</div></section>}
 
           <section className="sc-sec" id="sc-results"><div className="wrap">
             <Head id="results" title={t.results.title} em={t.results.em} text={t.results.text} />

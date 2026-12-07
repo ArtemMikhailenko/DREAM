@@ -240,7 +240,7 @@ export const VIDEO_SLIDES: { src: string; poster: string; tag: VideoTag; lang?: 
   { src: "/showcase/media/video-10.mp4", poster: "/showcase/media/video-10.webp", tag: "premium", lang: "he" },
   { src: "/showcase/media/video-11.mp4", poster: "/showcase/media/video-11.webp", tag: "premium", lang: "ru" },
   { src: "/showcase/media/video-12.mp4", poster: "/showcase/media/video-12.webp", tag: "premium", lang: "ru" },
-  { src: "/showcase/media/video-13.mp4", poster: "/showcase/media/video-13.webp", tag: "premium" },
+  { src: "/showcase/media/video-13.mp4", poster: "/showcase/media/video-13.webp", tag: "premium", lang: "he" },
   { src: "/showcase/media/video-14.mp4", poster: "/showcase/media/video-14.webp", tag: "premium", lang: "ru" },
   { src: "/showcase/media/video-15.mp4", poster: "/showcase/media/video-15.webp", tag: "premium", lang: "ru" },
   { src: "/showcase/media/video-16.mp4", poster: "/showcase/media/video-16.webp", tag: "premium", lang: "he" },
@@ -249,10 +249,24 @@ export const VIDEO_SLIDES: { src: string; poster: string; tag: VideoTag; lang?: 
   { src: "/showcase/media/video-20.mp4", poster: "/showcase/media/video-20.webp", tag: "premium", lang: "ru" },
   { src: "/showcase/media/video-21.mp4", poster: "/showcase/media/video-21.webp", tag: "premium", lang: "ru" },
   { src: "/showcase/media/video-22.mp4", poster: "/showcase/media/video-22.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-25.mp4", poster: "/showcase/media/video-25.webp", tag: "premium" },
+  { src: "/showcase/media/video-26.mp4", poster: "/showcase/media/video-26.webp", tag: "premium", lang: "ru" },
+  { src: "/showcase/media/video-27.mp4", poster: "/showcase/media/video-27.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-28.mp4", poster: "/showcase/media/video-28.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-29.mp4", poster: "/showcase/media/video-29.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-30.mp4", poster: "/showcase/media/video-30.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-31.mp4", poster: "/showcase/media/video-31.webp", tag: "premium", lang: "he" },
+  { src: "/showcase/media/video-32.mp4", poster: "/showcase/media/video-32.webp", tag: "premium" },
+  { src: "/showcase/media/video-33.mp4", poster: "/showcase/media/video-33.webp", tag: "premium" },
+  { src: "/showcase/media/video-34.mp4", poster: "/showcase/media/video-34.webp", tag: "premium" },
 ];
 /** posts: animated stories (short muted loops) and still banners */
-export const POST_SLIDES: { src: string; poster?: string; video?: boolean }[] = [
-  { src: "/showcase/media/banner-1.webp" },
-  { src: "/showcase/media/banner-2.webp" },
-  { src: "/showcase/media/banner-3.webp" },
+export const POST_SLIDES: { src: string; poster?: string; video?: boolean; lang?: "he" | "ru" }[] = [
+  { src: "/showcase/media/banner-1.webp", lang: "ru" },
+  { src: "/showcase/media/banner-2.webp", lang: "ru" },
+  { src: "/showcase/media/banner-3.webp", lang: "ru" },
 ];
+
+/** Russian reels and posts are shown only on the Russian page; Hebrew and English pages never show them */
+export const videosFor = (locale: string) => VIDEO_SLIDES.filter((v) => locale === "ru" || v.lang !== "ru");
+export const postsFor = (locale: string) => POST_SLIDES.filter((p) => locale === "ru" || p.lang !== "ru");
