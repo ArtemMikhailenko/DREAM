@@ -14,3 +14,6 @@ export const CONTACTS = {
   instagram: "https://www.instagram.com/dreamchase.prod",
   facebook: "https://www.facebook.com/share/1W6eKemxjZ/",
 } as const;
+
+/** The registered business name and number exactly as on the official documents (Meta business verification checks the site shows them). */
+export const LEGAL = { name: "די סי פרודקשן", form: "שותפות מורשה", id: "558636221" } as const;

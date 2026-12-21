@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AdCard } from "@/components/home/AdCard";
+import { LEGAL } from "@/lib/contacts";
 import { currencyFor } from "@/lib/ad-results";
 import type { AdCampaign } from "@/lib/ad-results";
 import { SHOWCASE_LANGS, postsFor, videosFor, VOICE_BOT, WA_BOT, showcaseCopy, type Line, type TabId, type VideoTag } from "@/lib/showcase-copy";
@@ -688,7 +689,7 @@ export function ShowcaseBrowser({ locale, sites, results, waMain }: { locale: st
           </section>
         </div>
       </main>
-      <footer className="sc-foot"><div className="wrap">© DC Production</div></footer>
+      <footer className="sc-foot"><div className="wrap">© DC Production · <bdi dir="rtl" lang="he">{LEGAL.name}</bdi> · <bdi dir="rtl" lang="he">{LEGAL.form}</bdi> <bdi dir="ltr">{LEGAL.id}</bdi></div></footer>
 
       <FabChat c={t.chat} label={t.float} />
       <A11yButton />

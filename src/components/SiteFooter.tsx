@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { CONTACTS } from "@/lib/contacts";
+import { CONTACTS, LEGAL } from "@/lib/contacts";
 import { LeadButton } from "@/components/home/LeadButton";
 
 // Every service landing is linked from every page, so search engines (and people) can find them.
@@ -68,6 +68,8 @@ export async function SiteFooter() {
         <div className="footer-bottom">
           <p className="footer-copy">© {year} dc.production studio · {t("fromIdea")}</p>
           <p className="footer-copy">{t("rights")}</p>
+          {/* registered business name and number, as on the official documents */}
+          <p className="footer-copy footer-legal"><bdi dir="rtl" lang="he">{LEGAL.name}</bdi> (DC Production) · <bdi dir="rtl" lang="he">{LEGAL.form}</bdi> <bdi dir="ltr">{LEGAL.id}</bdi></p>
         </div>
       </div>
     </footer>

@@ -25,7 +25,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { alternates, social } from "@/i18n/paths";
 import type { Locale } from "@/i18n/routing";
-import { CONTACTS } from "@/lib/contacts";
+import { CONTACTS, LEGAL } from "@/lib/contacts";
 
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dreamchaseprod.com";
@@ -65,7 +65,9 @@ export default async function Home({
       "@context": "https://schema.org",
       "@type": "Organization",
       name: "DC Production",
-      alternateName: ["Dream Chase Production", "DreamChase Production", "dreamchaseprod", "dc.production"],
+      legalName: LEGAL.name,
+      taxID: LEGAL.id,
+      alternateName: [LEGAL.name, "Dream Chase Production", "DreamChase Production", "dreamchaseprod", "dc.production"],
       url: siteUrl,
       logo: `${siteUrl}/icon.png`,
       description: t("meta.description"),
