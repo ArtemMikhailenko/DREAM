@@ -3,6 +3,7 @@ import { useState, useEffect, type MouseEvent } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { localePath } from "@/i18n/paths";
 import { CONTACTS } from "@/lib/contacts";
 import { NavLogo } from "@/components/NavLogo";
 
@@ -79,15 +80,17 @@ export function SiteNav() {
   const LangSwitch = (
     <div className="nav-lang" aria-label={t("language")}>
       {shownLocales.map((l) => (
-        <Link
+        // plain link to the clean URL: next-intl's cross-locale Link wrote English as /en/...,
+        // a 301 on every click and for every crawler
+        <a
           key={l}
-          href={pathname}
-          locale={l}
+          href={localePath(l, pathname === "/" ? "" : pathname)}
+          hrefLang={l}
           className={`nav-lang-item${l === locale ? " active" : ""}`}
           onClick={() => { try { document.cookie = `dc_lang=${l};path=/;max-age=31536000;samesite=lax`; } catch { /* ignore */ } close(); }}
         >
           {l}
-        </Link>
+        </a>
       ))}
     </div>
   );

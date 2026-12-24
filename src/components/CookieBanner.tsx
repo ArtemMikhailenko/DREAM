@@ -43,7 +43,7 @@ export function CookieBanner({ locale }: { locale: string }) {
   };
   const t = T[locale] ?? T.en;
   return (
-    <div className={`ck${show ? " in" : ""}`} role="dialog" aria-live="polite" aria-hidden={!show}>
+    <div className={`ck${show ? " in" : ""}`} role="dialog" aria-label="Cookies" aria-live="polite" aria-hidden={!show}>
       <p>🍪 {t.text}</p>
       <div className="ck-btns">
         <button type="button" className="ck-no" onClick={() => choose("necessary")} tabIndex={show ? 0 : -1}>{t.no}</button>

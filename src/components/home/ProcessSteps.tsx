@@ -88,7 +88,7 @@ export function ProcessSteps({ steps }: { steps: { name: string; desc: string }[
       <span className="ps-marker" ref={marker} aria-hidden="true" />
       <ol className="ps-list" role="tablist">
         {steps.map((s, i) => (
-          <li key={s.name} className="ps-item">
+          <li key={s.name} className="ps-item" role="presentation">
             <button
               type="button"
               role="tab"

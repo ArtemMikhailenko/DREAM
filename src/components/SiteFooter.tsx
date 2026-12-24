@@ -2,6 +2,12 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CONTACTS, LEGAL } from "@/lib/contacts";
 import { LeadButton } from "@/components/home/LeadButton";
+import { localePath } from "@/i18n/paths";
+
+// Plain links to every language version, on every page: the header switcher shows
+// Hebrew and Arabic only to visitors in Israel, so without these a crawler starting
+// from the English pages (Googlebot crawls from the US) never reached /heb or /ar by a link.
+const LANGS = [["en", "English"], ["ru", "Русский"], ["he", "עברית"], ["es", "Español"], ["ar", "العربية"]] as const;
 
 // Every service landing is linked from every page, so search engines (and people) can find them.
 const LANDINGS = ["targeted-advertising", "google-ads", "seo", "smm", "photo-video", "website-development", "automation", "marketing-strategy", "geo-ai-seo"] as const;
@@ -40,7 +46,7 @@ export async function SiteFooter() {
             </div>
           </div>
           <div className="footer-col">
-            <h4 className="footer-h">{t("servicesHead")}</h4>
+            <p className="footer-h">{t("servicesHead")}</p>
             <ul className="footer-list">
               {LANDINGS.map((slug) => (
                 <li key={slug}><Link href={`/services/${slug}`}>{tS(`${slug}.label`)}</Link></li>
@@ -48,7 +54,7 @@ export async function SiteFooter() {
             </ul>
           </div>
           <div className="footer-col">
-            <h4 className="footer-h">{t("studioHead")}</h4>
+            <p className="footer-h">{t("studioHead")}</p>
             <ul className="footer-list">
               <li><Link href="/about">{t("about")}</Link></li>
               <li><Link href="/#process">{t("process")}</Link></li>
@@ -57,7 +63,7 @@ export async function SiteFooter() {
             </ul>
           </div>
           <div className="footer-col">
-            <h4 className="footer-h">{t("contactsHead")}</h4>
+            <p className="footer-h">{t("contactsHead")}</p>
             <ul className="footer-list">
               <li><a href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a></li>
               <li><a href={`tel:${CONTACTS.phone}`}><bdi dir="ltr" className="tel-ltr">{CONTACTS.phoneDisplay}</bdi></a></li>
@@ -66,6 +72,11 @@ export async function SiteFooter() {
           </div>
         </div>
         <div className="footer-bottom">
+          <nav className="footer-copy footer-langs" aria-label="Language">
+            {LANGS.map(([l, name], i) => (
+              <span key={l}>{i ? " · " : ""}<a href={localePath(l)} hrefLang={l} lang={l}>{name}</a></span>
+            ))}
+          </nav>
           <p className="footer-copy">© {year} dc.production studio · {t("fromIdea")}</p>
           <p className="footer-copy">{t("rights")}</p>
           {/* registered business name and number, as on the official documents */}

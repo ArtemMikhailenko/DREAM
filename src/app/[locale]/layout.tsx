@@ -48,12 +48,14 @@ const hebrewDisplay = Rubik({
 
 // Arabic: Cairo, a clear modern face that reads well big and small
 const arabic = Cairo({
+  preload: false, // not on every page: fetched only where used, so it stops competing with the first screen
   variable: "--font-arabic",
   subsets: ["arabic", "latin"],
   weight: ["400", "500", "700", "800"],
 });
 
 const caveat = Caveat({
+  preload: false, // not on every page: fetched only where used, so it stops competing with the first screen
   variable: "--font-caveat",
   subsets: ["latin", "cyrillic"],
   weight: ["700"],
