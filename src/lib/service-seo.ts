@@ -119,7 +119,7 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
     en: {
       title: "Google Ads Agency in Israel: Search, Shopping, YouTube | DC Production",
       description:
-        "Google Ads agency for businesses in Israel: Search, Google Shopping, YouTube and remarketing built for leads. Keyword and negative keyword research, conversion tracking and a clear monthly report. What the price depends on.",
+        "Google Ads agency in Israel: Search, Shopping and YouTube campaigns that bring leads. What drives the price, a clear monthly report and a free consultation.",
       h1: "Google Ads agency that fills your pipeline",
       priceH: "How much Google Ads costs",
       priceIntro: "The price has two parts, and you always see each one separately:",
@@ -208,7 +208,7 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
     ru: {
       title: "Создание и продвижение сайтов в Израиле, цены | DC Production",
       description:
-        "Создание, продвижение и раскрутка сайтов в Израиле: SEO в Google на иврите, русском и английском. Аудит, семантика, контент и ссылки. Из чего складывается цена, когда ждать результат, бесплатная консультация.",
+        "Создание и продвижение сайтов в Израиле: SEO в Google на иврите, русском и английском. Из чего складывается цена, сроки и бесплатная консультация.",
       h1: "Продвижение сайтов в Израиле, которое приводит клиентов",
       priceH: "Сколько стоит продвижение сайта в Google",
       priceIntro: "Цена SEO зависит от того, сколько работы реально нужно вашему сайту:",
@@ -378,7 +378,7 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
     en: {
       title: "GEO Services: Get Recommended by ChatGPT & AI Search | DC Production",
       description:
-        "GEO services in Israel: generative engine optimization so your business appears in ChatGPT, Perplexity and Google AI Overviews answers. What GEO is, how it differs from SEO and what the price depends on.",
+        "GEO services: get your business cited by ChatGPT, Gemini and Google AI answers. Entity, content and schema work in Hebrew, Russian and English. Free consultation.",
       h1: "GEO services: generative engine optimization",
       priceH: "How much GEO services cost",
       priceIntro: "The price depends on where you start and the scope:",
@@ -458,7 +458,7 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
     ru: {
       title: "Видеопродакшн в Израиле: имиджевый фильм, предметная съёмка | DC Production",
       description:
-        "Мобильная видеостудия, которая приезжает к вам: рекламные и имиджевые ролики, Reels, предметная съёмка товаров, видео для запуска продукта, 3D и VFX. Сценарий, съёмка, монтаж и цветокоррекция под ключ.",
+        "Видеопродакшн в Израиле: имиджевый фильм, реклама, Reels и предметная съёмка. Студия приезжает к вам: сценарий, съёмка, монтаж под ключ.",
       h1: "Видеопродакшн и предметная съёмка, студия приезжает к вам",
       priceH: "Сколько стоит производство ролика",
       priceIntro: "Цена складывается из самого продакшна:",
