@@ -54,7 +54,7 @@ const ru: SeoSet = {
     description: "DC Production вырос из видеопродакшна в студию полного цикла: приводим клиентов, помогаем с заявками и строим систему продаж, которая работает без вас.",
   },
   portfolio: {
-    title: "Наши работы: кейсы, результаты рекламы и сайты | DC Production",
+    title: "Наши работы: кейсы, реклама и сайты | DC Production",
     description: "Кейсы, реальные цифры из наших рекламных кабинетов и сайты, которые мы сделали. Посмотрите, что DC Production делает для бизнеса.",
   },
   testimonials: {
@@ -69,7 +69,7 @@ const ru: SeoSet = {
     "photo-video": { title: "Видеопродакшн и предметная фотосъёмка | DC Production", description: "Выездная студия: рекламные ролики, Reels, фото товаров, 3D и VFX. Сценарий, съёмка, монтаж и цветокоррекция, готово к публикации." },
     "marketing-strategy": { title: "Маркетинговая стратегия и воронка продаж | DC Production", description: "Разбираем ваш бизнес и клиентов, строим план выхода на рынок и воронку, в которой не теряется ни одна заявка, от первой рекламы до сделки." },
     "website-development": { title: "Разработка сайтов и лендингов | DC Production", description: "Быстрые сайты и лендинги, которые превращают посетителей в заявки. Пиксель, аналитика, CRM и WhatsApp подключены с первого дня." },
-    "automation": { title: "Чат-боты для WhatsApp и автоматизация бизнеса | DC Production", description: "Боты для WhatsApp, Instagram и Facebook отвечают за секунды, квалифицируют заявки и передают их в CRM 24/7. Ни одна заявка не теряется." },
+    "automation": { title: "Чат-боты WhatsApp и автоматизация бизнеса | DC Production", description: "Боты для WhatsApp, Instagram и Facebook отвечают за секунды, квалифицируют заявки и передают их в CRM 24/7. Ни одна заявка не теряется." },
     "geo-ai-seo": { title: "GEO: чтобы ChatGPT и ИИ-поиск рекомендовали вас | DC Production", description: "Оптимизация под генеративный поиск: готовим ваш бизнес к тому, чтобы его называли ChatGPT, Perplexity и обзоры Google с ИИ." },
   },
 };
@@ -133,12 +133,12 @@ const ar: SeoSet = {
     "seo": { title: "تحسين محركات البحث SEO والظهور في جوجل | DC Production", description: "تدقيق تقني، تحسين الصفحات، بحث الكلمات المفتاحية وبناء الروابط. زبائن يجدونك في بحث جوجل الطبيعي دون أن تدفع على كل نقرة." },
     "targeted-advertising": { title: "إعلانات ممولة على فيسبوك وإنستغرام | DC Production", description: "إعلانات Meta و TikTok تصل لمن يحتاج منتجك: دراسة الجمهور، تصاميم، إطلاق، إعادة استهداف وتحسين أسبوعي. طلبات من الأيام الأولى." },
     "smm": { title: "إدارة السوشيال ميديا للأعمال | DC Production", description: "خطة محتوى، منشورات وستوري وريلز، إدارة التعليقات وتقرير شهري. إنستغرام وفيسبوك وتيك توك تجلب لك زبائن." },
-    "google-ads": { title: "إعلانات جوجل Google Ads: بحث ويوتيوب وإعادة استهداف | DC Production", description: "حملات جوجل مبنية لجلب الطلبات: بحث الكلمات المفتاحية والسلبية، هيكل واضح، تتبّع التحويلات وتحسين الميزانية." },
+    "google-ads": { title: "إعلانات جوجل Google Ads: بحث ويوتيوب | DC Production", description: "حملات جوجل مبنية لجلب الطلبات: بحث الكلمات المفتاحية والسلبية، هيكل واضح، تتبّع التحويلات وتحسين الميزانية." },
     "photo-video": { title: "إنتاج فيديو وتصوير منتجات | DC Production", description: "استوديو متنقل يأتي إليك: فيديوهات إعلانية، ريلز، صور منتجات، 3D ومؤثرات بصرية. سيناريو وتصوير ومونتاج وألوان، جاهز للنشر." },
     "marketing-strategy": { title: "استراتيجية تسويق ومسار مبيعات | DC Production", description: "ندرس عملك وزبائنك، ثم نبني خطة دخول إلى السوق ومسار بيع لا يضيع فيه أي طلب، من أول إعلان حتى الصفقة." },
     "website-development": { title: "تصميم وتطوير مواقع وصفحات هبوط | DC Production", description: "مواقع وصفحات هبوط سريعة تحوّل الزوار إلى طلبات، مع البكسل والتحليلات و CRM وواتساب متصلة من اليوم الأول." },
     "automation": { title: "روبوتات محادثة لواتساب وأتمتة الأعمال | DC Production", description: "روبوتات لواتساب وإنستغرام وفيسبوك ترد خلال ثوانٍ، تفرز الطلبات وترسلها إلى CRM على مدار الساعة. لا يضيع أي طلب." },
-    "geo-ai-seo": { title: "GEO: اجعل ChatGPT والبحث بالذكاء الاصطناعي يوصي بك | DC Production", description: "تحسين للبحث التوليدي: نهيّئ عملك للظهور في إجابات ChatGPT و Perplexity وملخصات جوجل بالذكاء الاصطناعي." },
+    "geo-ai-seo": { title: "GEO: اجعل ChatGPT يوصي بنشاطك | DC Production", description: "تحسين للبحث التوليدي: نهيّئ عملك للظهور في إجابات ChatGPT و Perplexity وملخصات جوجل بالذكاء الاصطناعي." },
   },
 };
 
@@ -156,7 +156,7 @@ const es: SeoSet = {
     description: "DC Production pasó de la producción de vídeo a un estudio integral: traemos clientes, gestionamos los leads y montamos un sistema de ventas que funciona sin ti.",
   },
   portfolio: {
-    title: "Trabajos: casos, resultados publicitarios y webs | DC Production",
+    title: "Trabajos: casos, publicidad y webs | DC Production",
     description: "Casos reales, cifras de nuestras cuentas publicitarias y webs que hemos creado. Mira lo que DC Production hace por negocios como el tuyo.",
   },
   testimonials: {
@@ -164,7 +164,7 @@ const es: SeoSet = {
     description: "Lo que dicen los clientes de DC Production: publicidad, vídeo, redes sociales y embudos de venta completos.",
   },
   services: {
-    "seo": { title: "Agencia SEO en España: posicionamiento en Google | DC Production", description: "Posicionamiento SEO en España: auditoría técnica, SEO on-page, palabras clave y link building para crecer en Google sin pagar por cada clic." },
+    "seo": { title: "Agencia SEO: posicionamiento en Google | DC Production", description: "Posicionamiento SEO en España: auditoría técnica, SEO on-page, palabras clave y link building para crecer en Google sin pagar por cada clic." },
     "targeted-advertising": { title: "Publicidad en Facebook, Instagram y TikTok | DC Production", description: "Anuncios en Meta y TikTok para empresas en España: audiencias, creativos, lanzamiento, retargeting y optimización semanal. Clientes desde el primer día." },
     "smm": { title: "Gestión de redes sociales para empresas | DC Production", description: "Gestión de Instagram, Facebook y TikTok: plan de contenidos, posts, stories y Reels, comunidad e informe mensual. Redes que traen clientes." },
     "google-ads": { title: "Agencia de Google Ads en España | DC Production", description: "Campañas de Google Ads para empresas en España: Search, Shopping y YouTube, palabras negativas, seguimiento de conversiones y presupuesto optimizado." },

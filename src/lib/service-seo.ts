@@ -29,7 +29,7 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
   /* ───────────────────────── Google Ads ───────────────────────── */
   "google-ads": {
     he: {
-      title: "חברת פרסום בגוגל: קידום ממומן ושופינג, מחירים | DC Production",
+      title: "חברת פרסום בגוגל: קידום ממומן, מחירים | DC Production",
       description:
         "מומחי פרסום ממומן בגוגל: קמפיינים בחיפוש, בגוגל שופינג וביוטיוב שמביאים לידים. מה משפיע על מחיר הקידום הממומן, דוח חודשי שקוף ופגישת ייעוץ ללא עלות.",
       h1: "חברת פרסום בגוגל: קידום ממומן שמביא לידים",
@@ -75,9 +75,9 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
       ],
     },
     ru: {
-      title: "Реклама в Google Ads в Израиле: агентство, цены | DC Production",
+      title: "Реклама в Google Ads в Израиле, цены | DC Production",
       description:
-        "Агентство контекстной рекламы в Google для бизнеса в Израиле: поиск, Google Shopping, YouTube и ремаркетинг. Ключевые и минус-слова, отслеживание заявок, прозрачный отчёт. Из чего складывается цена.",
+        "Реклама в Google для бизнеса в Израиле: поиск, Shopping, YouTube и ремаркетинг. Отслеживание заявок, прозрачный отчёт и из чего складывается цена.",
       h1: "Реклама в Google Ads, которая приносит заявки",
       priceH: "Сколько стоит реклама в Google",
       priceIntro: "Цена состоит из двух частей, и вы всегда видите каждую отдельно:",
@@ -117,7 +117,7 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
       ],
     },
     en: {
-      title: "Google Ads Agency in Israel: Search, Shopping, YouTube | DC Production",
+      title: "Google Ads Agency in Israel: Prices & Setup | DC Production",
       description:
         "Google Ads agency in Israel: Search, Shopping and YouTube campaigns that bring leads. What drives the price, a clear monthly report and a free consultation.",
       h1: "Google Ads agency that fills your pipeline",
@@ -165,7 +165,7 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
     he: {
       title: "קידום אתרים בגוגל: מחירים ו-SEO בעברית | DC Production",
       description:
-        "קידום אתרים בגוגל לעסקים בישראל, בעברית, ברוסית ובאנגלית: בדיקה טכנית, מילות מפתח, תוכן וקישורים. מה משפיע על המחיר, תוך כמה זמן רואים תוצאות ופגישת ייעוץ ללא עלות.",
+        "קידום אתרים בגוגל בעברית, ברוסית ובאנגלית: בדיקה טכנית, מילות מפתח, תוכן וקישורים. מה משפיע על המחיר, מתי רואים תוצאות ופגישת ייעוץ ללא עלות.",
       h1: "קידום אתרים בגוגל שמביא לקוחות מהחיפוש",
       priceH: "כמה עולה קידום אתרים בגוגל",
       priceIntro: "המחיר של קידום אתרים נקבע לפי העבודה שהאתר שלכם באמת צריך:",
@@ -206,7 +206,7 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
       ],
     },
     ru: {
-      title: "Создание и продвижение сайтов в Израиле, цены | DC Production",
+      title: "Создание и продвижение сайтов в Израиле | DC Production",
       description:
         "Создание и продвижение сайтов в Израиле: SEO в Google на иврите, русском и английском. Из чего складывается цена, сроки и бесплатная консультация.",
       h1: "Продвижение сайтов в Израиле, которое приводит клиентов",
@@ -253,9 +253,9 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
       ],
     },
     en: {
-      title: "SEO Agency in Israel: Google SEO in Hebrew & English | DC Production",
+      title: "SEO Agency in Israel: Hebrew & English SEO | DC Production",
       description:
-        "SEO agency in Israel: technical audit, keyword research in Hebrew, Russian and English, content and link building. What SEO costs depends on, and when you can expect results.",
+        "SEO agency in Israel: technical audit, keywords in Hebrew, Russian and English, content and links. What drives the price and when to expect results.",
       h1: "SEO agency in Israel that brings customers from search",
       priceH: "How much SEO costs",
       priceIntro: "The price of SEO follows the work your site actually needs:",
@@ -300,9 +300,9 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
   /* ───────────────────────── GEO ───────────────────────── */
   "geo-ai-seo": {
     he: {
-      title: "שירותי GEO: שהעסק יופיע בתשובות של ChatGPT ו-AI | DC Production",
+      title: "שירותי GEO: שהעסק יופיע ב-ChatGPT | DC Production",
       description:
-        "חברת GEO בישראל: אופטימיזציה למנועים גנרטיביים, כדי שהעסק או הארגון יופיעו בתשובות של ChatGPT, Perplexity וסקירות ה-AI של גוגל. מה זה GEO, במה הוא שונה מ-SEO ומה משפיע על המחיר.",
+        "חברת GEO בישראל: שהעסק יופיע בתשובות של ChatGPT, Perplexity וסקירות ה-AI של גוגל. מה זה GEO, במה הוא שונה מ-SEO ומה משפיע על המחיר.",
       h1: "שירותי GEO: אופטימיזציה למנועים גנרטיביים",
       priceH: "כמה עולים שירותי GEO",
       priceIntro: "המחיר תלוי בנקודת ההתחלה ובהיקף:",
@@ -338,9 +338,9 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
       ],
     },
     ru: {
-      title: "GEO-продвижение: чтобы ChatGPT и AI рекомендовали вас | DC Production",
+      title: "GEO-продвижение: вас рекомендует ChatGPT | DC Production",
       description:
-        "GEO-оптимизация в Израиле: делаем так, чтобы бизнес появлялся в ответах ChatGPT, Perplexity и AI-ответах Google. Что такое GEO, чем отличается от SEO и от чего зависит цена.",
+        "GEO-оптимизация в Израиле: бизнес в ответах ChatGPT, Perplexity и AI-ответах Google. Что такое GEO, чем отличается от SEO и от чего зависит цена.",
       h1: "GEO-продвижение: ваш бизнес в ответах ChatGPT и AI",
       priceH: "Сколько стоит GEO-продвижение",
       priceIntro: "Цена зависит от стартовой точки и объёма работы:",
@@ -376,9 +376,9 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
       ],
     },
     en: {
-      title: "GEO Services: Get Recommended by ChatGPT & AI Search | DC Production",
+      title: "GEO Services: Get Recommended by ChatGPT | DC Production",
       description:
-        "GEO services: get your business cited by ChatGPT, Gemini and Google AI answers. Entity, content and schema work in Hebrew, Russian and English. Free consultation.",
+        "GEO services: get your business cited by ChatGPT, Gemini and Google AI answers. Content and schema work in Hebrew, Russian and English. Free consultation.",
       h1: "GEO services: generative engine optimization",
       priceH: "How much GEO services cost",
       priceIntro: "The price depends on where you start and the scope:",
@@ -418,9 +418,9 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
   /* ───────────────────────── Photo & video ───────────────────────── */
   "photo-video": {
     he: {
-      title: "הפקת סרט מוצר, סרטי תדמית וצילום מוצרים מקצועי | DC Production",
+      title: "הפקת סרט מוצר, סרטי תדמית וצילום מוצרים | DC Production",
       description:
-        "מדיה סטודיו נייד שמגיע אליכם: הפקת סרטוני פרסום ותדמית, רילס, צילום מוצרים מקצועי, סרטון להשקת מוצר, תלת-ממד ו-VFX. תסריט, צילום, עריכה ותיקון צבע עד קובץ מוכן לפרסום.",
+        "מדיה סטודיו נייד שמגיע אליכם: סרטוני פרסום ותדמית, רילס, צילום מוצרים וסרטון להשקת מוצר. תסריט, צילום ועריכה עד קובץ מוכן לפרסום.",
       h1: "סטודיו להפקת סרטים וצילום מוצרים שמגיע אליכם",
       priceH: "כמה עולה הפקת סרטון",
       priceIntro: "המחיר נבנה לפי ההפקה עצמה:",
@@ -456,7 +456,7 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
       ],
     },
     ru: {
-      title: "Видеопродакшн в Израиле: имиджевый фильм, предметная съёмка | DC Production",
+      title: "Видеопродакшн в Израиле: имиджевый фильм | DC Production",
       description:
         "Видеопродакшн в Израиле: имиджевый фильм, реклама, Reels и предметная съёмка. Студия приезжает к вам: сценарий, съёмка, монтаж под ключ.",
       h1: "Видеопродакшн и предметная съёмка, студия приезжает к вам",
@@ -498,9 +498,9 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
       ],
     },
     en: {
-      title: "Video Production Studio & Product Photography in Israel | DC Production",
+      title: "Video Production & Product Photos in Israel | DC Production",
       description:
-        "A mobile media studio that comes to you: ad and brand videos, Reels, professional product photography, product launch videos, 3D and VFX. Script, shoot, edit and colour grade, ready to publish.",
+        "A mobile media studio that comes to you: ad and brand videos, Reels, product photography and launch videos. Script, shoot and edit, ready to publish.",
       h1: "Video production studio and product photography that comes to you",
       priceH: "How much video production costs",
       priceIntro: "The price follows the production itself:",
@@ -540,9 +540,9 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
   /* ───────────────────────── Facebook & Instagram ───────────────────────── */
   "targeted-advertising": {
     he: {
-      title: "פרסום ממומן בפייסבוק ואינסטגרם: מחירים ולידים | DC Production",
+      title: "פרסום ממומן בפייסבוק ואינסטגרם: מחירים | DC Production",
       description:
-        "ניהול פרסום ממומן בפייסבוק, באינסטגרם ובטיקטוק: קהלים, קריאייטיב, רימרקטינג ולידים לוואטסאפ. מחירים אמיתיים מהקמפיינים שלנו, מה משפיע על המחיר ופגישת ייעוץ ללא עלות.",
+        "פרסום ממומן בפייסבוק, באינסטגרם ובטיקטוק: קהלים, קריאייטיב ולידים לוואטסאפ. מחירים אמיתיים מהקמפיינים שלנו ופגישת ייעוץ ללא עלות.",
       h1: "פרסום ממומן בפייסבוק ואינסטגרם שמביא לקוחות",
       priceH: "כמה עולה פרסום ממומן בפייסבוק ואינסטגרם",
       priceIntro: "כמו בגוגל, יש תקציב פרסום ויש ניהול. מה שמשפיע על המחיר:",
@@ -578,9 +578,9 @@ export const SERVICE_SEO: Record<Slug, Record<Lang, ServiceSeo>> = {
       ],
     },
     ru: {
-      title: "Таргетированная реклама в Facebook и Instagram в Израиле | DC Production",
+      title: "Таргет в Facebook и Instagram в Израиле | DC Production",
       description:
-        "Таргетированная реклама в Facebook, Instagram и TikTok: аудитории, креативы, ретаргетинг и заявки в WhatsApp. Реальные цены из наших кампаний и что влияет на стоимость.",
+        "Таргет в Facebook, Instagram и TikTok: аудитории, креативы, ретаргетинг и заявки в WhatsApp. Реальные цены из наших кампаний и что влияет на стоимость.",
       h1: "Таргетированная реклама в Facebook и Instagram, которая приводит клиентов",
       priceH: "Сколько стоит таргетированная реклама",
       priceIntro: "Как и в Google, есть рекламный бюджет и есть ведение. На цену влияют:",
