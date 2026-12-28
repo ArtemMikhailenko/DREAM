@@ -56,14 +56,42 @@ export function isDuplicateEvent(eventId: string) {
  * City is optional and the WhatsApp opt-in must never gate a submission.
  */
 export function validateLead(payload: Partial<LeadPayload>) {
-  return Boolean(
-    payload.eventId &&
-      payload.name &&
-      payload.phone &&
-      payload.email &&
-      payload.business &&
-      payload.service,
-  );
+  // Every value must be a string of sane length: the payload goes to the CRM, the
+  // database and Meta, so an object, an array or a megabyte of text is refused here.
+  const str = (v: unknown, max: number, required = false) =>
+    v === undefined || v === null || v === "" ? !required : typeof v === "string" && v.length <= max;
+  if (!payload || typeof payload !== "object") return false;
+  if (
+    !str(payload.eventId, 100, true) || !str(payload.name, 120, true) || !str(payload.phone, 40, true) ||
+    !str(payload.email, 254, true) || !str(payload.business, 200, true) || !str(payload.service, 200, true) ||
+    !str(payload.city, 120) || !str(payload.serviceSlug, 60) || !str(payload.page, 1000)
+  ) return false;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email!)) return false;
+  if ((payload.phone!.match(/\d/g) ?? []).length < 7) return false;
+  if (payload.utm !== undefined) {
+    if (!payload.utm || typeof payload.utm !== "object" || Array.isArray(payload.utm)) return false;
+    const entries = Object.entries(payload.utm);
+    if (entries.length > 10 || entries.some(([k, v]) => k.length > 40 || typeof v !== "string" || v.length > 300)) return false;
+  }
+  if (payload.whatsappOptIn !== undefined && typeof payload.whatsappOptIn !== "boolean") return false;
+  if (payload.whatsappConsent !== undefined) {
+    const c = payload.whatsappConsent;
+    if (!c || typeof c !== "object" || !str(c.text, 2000) || !str(c.at, 40) || !str(c.page, 1000)) return false;
+  }
+  return true;
+}
+
+// Brake for scripted spam: every fake lead would land in the CRM and be reported
+// to Meta as a real Lead, teaching the ad algorithm the wrong audience.
+const leadHits = new Map<string, number[]>();
+export function leadRateOk(ip: string): boolean {
+  const now = Date.now();
+  const recent = (leadHits.get(ip) ?? []).filter((t) => now - t < 60 * 60 * 1000);
+  recent.push(now);
+  leadHits.set(ip, recent);
+  if (leadHits.size > 10000) leadHits.clear();
+  const lastTen = recent.filter((t) => now - t < 10 * 60 * 1000).length;
+  return lastTen <= 5 && recent.length <= 15;
 }
 
 /**
@@ -173,7 +201,9 @@ export async function sendMetaConversionsApi(
               // Email is the strongest match signal Meta accepts and the form already
               // requires it — omitting it was costing us event match quality.
               em: hashValue(payload.email),
-              ph: hashValue(payload.phone),
+              // Meta matches phones only as digits with the country code (972…)
+              ph: hashValue(normalizePhone(payload.phone)),
+              country: hashValue("il"),
               fn: hashValue(payload.name.split(" ")[0]),
               fbp: context.cookies._fbp,
               fbc: context.cookies._fbc,
@@ -259,9 +289,17 @@ export function parseCookies(cookieHeader: string | null) {
       .filter(Boolean)
       .map((cookie) => {
         const [key, ...value] = cookie.split("=");
-        return [key, decodeURIComponent(value.join("="))];
+        const raw = value.join("=");
+        try { return [key, decodeURIComponent(raw)]; } catch { return [key, raw]; } // a malformed cookie must not crash the lead
       }),
   );
+}
+
+function normalizePhone(phone?: string) {
+  let d = (phone ?? "").replace(/\D/g, "");
+  if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("0")) d = "972" + d.slice(1);
+  return d || undefined;
 }
 
 function hashValue(value?: string) {

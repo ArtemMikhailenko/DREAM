@@ -5,6 +5,7 @@ import {
   forwardLeadToKidmatech,
   isDuplicateEvent,
   logWhatsappConsent,
+  leadRateOk,
   parseCookies,
   sendMetaConversionsApi,
   validateLead,
@@ -33,8 +34,31 @@ async function archiveLead(lead: LeadPayload, crmForwarded: boolean) {
   }
 }
 
+const SITE_HOSTS = new Set(["dreamchaseprod.com", "www.dreamchaseprod.com", "localhost"]);
+
 export async function POST(request: Request) {
-  const payload = (await request.json()) as Partial<LeadPayload>;
+  // Only our own pages may post a lead (a browser always sends Origin on POST).
+  const origin = request.headers.get("origin");
+  if (origin) {
+    let host = "";
+    try { host = new URL(origin).hostname; } catch { /* bad origin */ }
+    if (!SITE_HOSTS.has(host)) return NextResponse.json({ ok: false, error: "Forbidden" }, { status: 403 });
+  }
+
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
+  if (!leadRateOk(ip)) {
+    return NextResponse.json({ ok: false, error: "Too many requests" }, { status: 429 });
+  }
+
+  if (Number(request.headers.get("content-length") ?? 0) > 20000) {
+    return NextResponse.json({ ok: false, error: "Too large" }, { status: 413 });
+  }
+  let payload: Partial<LeadPayload>;
+  try {
+    payload = (await request.json()) as Partial<LeadPayload>;
+  } catch {
+    return NextResponse.json({ ok: false, error: "Invalid lead" }, { status: 400 });
+  }
 
   if (!validateLead(payload)) {
     return NextResponse.json({ ok: false, error: "Invalid lead" }, { status: 400 });

@@ -86,6 +86,22 @@ export default buildConfig({
     pool: { connectionString: process.env.DATABASE_URI || "" },
   }),
   secret: process.env.PAYLOAD_SECRET || "",
+  // The production database is not auto-migrated (Payload only pushes schema in dev).
+  // Payload 3.97 reads users.reset_password_requested_at on every login, so add it
+  // (and the lookup indexes 3.97 expects) idempotently at start-up.
+  onInit: async (payload) => {
+    const db = payload.db as unknown as { pool?: { query: (sql: string) => Promise<unknown> } };
+    if (!db.pool) return;
+    const tables = ["about_locales", "cases_locales", "footer_locales", "home_locales", "lead_form_locales", "media_locales", "nav_locales", "portfolio_page_locales", "services_index_locales", "services_locales", "showreel_locales", "testimonials_locales", "testimonials_page_locales", "_cases_v_locales", "_nav_v_locales", "_services_v_locales", "_testimonials_v_locales"];
+    try {
+      await db.pool.query(`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_password_requested_at timestamp(3) with time zone`);
+      for (const t of tables) {
+        await db.pool.query(`DO $$ BEGIN IF to_regclass('public.${t}') IS NOT NULL THEN CREATE INDEX IF NOT EXISTS ${t}_parent_id_idx ON public.${t} USING btree (_parent_id); END IF; END $$`);
+      }
+    } catch (err) {
+      payload.logger.error({ err }, "schema top-up failed");
+    }
+  },
   sharp,
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
   // Admin UI language (separate from the site's content locales above).
