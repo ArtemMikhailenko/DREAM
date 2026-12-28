@@ -33,13 +33,20 @@ const PAGES: { path: string; priority: number; freq: "weekly" | "monthly" }[] = 
   { path: "/testimonials", priority: 0.7, freq: "monthly" },
 ];
 
+// Real last-change dates. Stamping every URL with the build time (as before) told
+// Google all 100 pages changed on every deploy, so it learned to ignore lastmod and
+// still had not re-read the Hebrew service pages a month after they were rewritten.
+// Bump SITE_UPDATED when copy or layout changes on every page; add a page to
+// PAGE_UPDATED when only that page changes.
+const SITE_UPDATED = "2026-12-24";
+const PAGE_UPDATED: Record<string, string> = {};
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
 
   return PAGES.flatMap((page) =>
     LOCALES.map((locale) => ({
       url: `${siteUrl}${locale.prefix}${page.path}`,
-      lastModified,
+      lastModified: new Date(PAGE_UPDATED[page.path] ?? SITE_UPDATED),
       changeFrequency: page.freq,
       priority: page.priority,
       alternates: {
